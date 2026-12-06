@@ -1,1 +1,1 @@
-{"dependencies": ["."], "graphs": {"clinicaliq": "clinicaliq.agent:graph"}, "env": "../../.env"}
+{"dependencies": ["."], "graphs": {"healthpad": "clinicaliq.agent:graph"}, "env": "../../.env"}

@@ -10,26 +10,31 @@ from typing import TypedDict
 
 
 # ---------------------------------------------------------------------------
-# TODO 3 of 5 -- State definition
+# TODO 3 of 5 -- HealthPad state definition
 # ---------------------------------------------------------------------------
-# Define ClinicalIQState as a TypedDict with exactly two fields:
+# Define HealthPadState as a TypedDict with exactly two fields:
 #
 #   customer_message : str   -- the question the patient typed
-#   response         : str   -- the answer ClinicalIQ will return
+#   response         : str   -- the answer HealthPad will return
 #
 # Pattern:
-#   class ClinicalIQState(TypedDict):
+#   class HealthPadState(TypedDict):
 #       field_name: type
 #
 # ---------------------------------------------------------------------------
 
-class ClinicalIQState(TypedDict):
-    pass  # TODO 3: replace this line with the two field definitions
+class HealthPadState(TypedDict):
+    customer_message: str
+    response: str
+
+
+# Backward-compatible alias.
+ClinicalIQState = HealthPadState
 
 
 # Guard: raises at import time if the fields haven't been defined yet.
-if "customer_message" not in ClinicalIQState.__annotations__:
+if "customer_message" not in HealthPadState.__annotations__:
     raise NotImplementedError(
         "TODO 3: define 'customer_message: str' and 'response: str' "
-        "in ClinicalIQState in clinicaliq/state.py"
+        "in HealthPadState in clinicaliq/state.py"
     )
